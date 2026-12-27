@@ -1,0 +1,47 @@
+{
+  "specification": "harmod.data-stream@0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "id": "STREAM-001",
+      "requirements": [
+        "DATA-STREAM-001",
+        "DATA-STREAM-002"
+      ],
+      "scenario": "open streams A and B; append sequence zero to A; append zero to B; append one to A; close A; check counts A=2 and B remains open",
+      "expected": {
+        "acceptedA": 2,
+        "acceptedB": 1,
+        "isolated": true
+      }
+    },
+    {
+      "id": "STREAM-002",
+      "requirements": [
+        "DATA-STREAM-001",
+        "DATA-STREAM-002"
+      ],
+      "scenario": "open; append sequence one before zero; append zero then duplicate zero; close",
+      "expected": {
+        "errors": [
+          "INVALID_SEQUENCE",
+          "INVALID_SEQUENCE"
+        ],
+        "accepted": 1
+      }
+    },
+    {
+      "id": "STREAM-003",
+      "requirements": [
+        "DATA-STREAM-001",
+        "DATA-STREAM-002"
+      ],
+      "scenario": "open; append zero; cancel; append one",
+      "expected": {
+        "status": "cancelled",
+        "accepted": 1,
+        "error": "STREAM_CLOSED"
+      }
+    }
+  ]
+}
